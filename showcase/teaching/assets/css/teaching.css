@@ -1,51 +1,108 @@
-/* The photo introduces the teaching; the two resource previews remain uncropped. */
-.teaching-page .teaching-hero { padding-block: 40px; }
-.teaching-photo img {
-    display: block;
+/* Teaching page extras: chalkboard hero photo and the two resource cards.
+   Previews stay uncropped. Theme (chalkboard green) comes from showcase-project.css. */
+
+.chalk-frame {
+    overflow: hidden;
+    border: 10px solid oklch(0.52 0.06 60);
+    border-radius: 10px;
+    background: var(--page-hue);
+    box-shadow:
+        inset 0 0 0 1px oklch(0 0 0 / 0.25),
+        0 40px 80px -30px oklch(0 0 0 / 0.65);
+    transform: rotate(-1deg);
+}
+
+.chalk-frame img {
     width: 100%;
     height: auto;
-    border: 1px solid var(--color-border);
 }
 
-.teaching-resources {
+.chalk-photo figcaption {
+    padding-top: 16px;
+    font-style: italic;
+}
+
+/* Approach icons read like chalk numerals. */
+.teaching-page .feature-icon {
+    font-size: 22px;
+}
+
+/* Resource cards */
+
+.resource-grid {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: clamp(24px, 4vw, 64px);
-    border-top: 1px solid var(--color-border);
-    padding-block: 32px 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
 }
-.teaching-resource { min-width: 0; scroll-margin-top: 24px; }
-.resource-preview {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: clamp(280px, 28vw, 400px);
-    border: 1px solid var(--color-border);
-    padding: 20px;
-    background: var(--color-surface);
-}
-.resource-preview:hover { border-color: var(--color-accent); }
-.resource-preview img {
-    display: block;
-    width: auto;
-    height: auto;
-    max-width: 100%;
-    max-height: 100%;
-    object-fit: contain;
-    background: var(--color-white);
-    box-shadow: 0 6px 20px oklch(0.276 0.023 249 / 0.08);
-}
-.teaching-page .teaching-resource h2 { margin-top: 22px; font-size: clamp(26px, 2.5vw, 34px); }
-.teaching-page .teaching-resource .section-label { margin-top: 8px; }
-.teaching-page .resource-description { max-width: 36rem; margin-top: 16px; color: var(--color-muted); }
-.resource-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 24px; font-size: 14px; }
 
-@media (max-width: 1000px) and (min-width: 701px) {
-    .teaching-page .teaching-hero { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; }
-    .teaching-page .teaching-hero h1 { font-size: 44px; }
+.resource-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    scroll-margin-top: calc(var(--header-height) + 16px);
 }
-@media (max-width: 700px) {
-    .teaching-page .teaching-hero { padding-block: 32px; }
-    .teaching-resources { grid-template-columns: minmax(0, 1fr); gap: 40px; padding-block: 24px 32px; }
-    .resource-preview { height: 300px; padding: 16px; }
+
+.resource-preview {
+    display: grid;
+    justify-items: center;
+    gap: 12px;
+    padding: clamp(20px, 3vw, 36px) 20px 16px;
+    background:
+        radial-gradient(24rem 16rem at 50% 0%, oklch(1 0 0 / 0.07), transparent 70%),
+        var(--page-hue);
+}
+
+.resource-preview img {
+    width: auto;
+    max-width: 100%;
+    height: clamp(260px, 28vw, 380px);
+    object-fit: contain;
+    border-radius: 4px;
+    background: var(--color-frame);
+    box-shadow: 0 18px 36px -16px oklch(0 0 0 / 0.6);
+    transition: transform 0.5s var(--ease-out);
+}
+
+.resource-card:hover .resource-preview img {
+    transform: translateY(-4px) rotate(-0.6deg);
+}
+
+.resource-preview figcaption {
+    color: var(--color-on-deep-muted);
+    font-size: 13px;
+}
+
+.resource-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 10px;
+    padding: 26px 28px 30px;
+}
+
+.resource-body h3 {
+    font: 500 clamp(26px, 2.6vw, 34px)/1.12 var(--font-display);
+}
+
+.resource-body > p:not(.kicker) {
+    color: var(--color-muted);
+}
+
+.resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px 22px;
+    margin-top: auto;
+    padding-top: 12px;
+}
+
+@media (min-width: 760px) {
+    .resource-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
 }

@@ -1,0 +1,55 @@
+/* ADVISOR page extras: install band with a terminal card. */
+
+.try-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: 40px;
+}
+
+.try-grid .kicker {
+    margin-top: 18px;
+}
+
+.terminal {
+    overflow: hidden;
+    border: 1px solid oklch(1 0 0 / 0.12);
+    border-radius: 14px;
+    background: oklch(0.19 0.03 200);
+    box-shadow: 0 40px 80px -30px oklch(0 0 0 / 0.7);
+}
+
+.terminal .frame-bar {
+    border-bottom-color: oklch(1 0 0 / 0.08);
+    background: oklch(0.23 0.03 200);
+}
+
+.terminal .frame-bar span {
+    color: var(--color-on-deep-muted);
+}
+
+.terminal pre {
+    margin: 0;
+    padding: 22px 24px 8px;
+    overflow-x: auto;
+    color: var(--color-on-deep);
+    font: 15px/2 var(--font-mono);
+}
+
+.terminal .prompt {
+    color: var(--color-gold);
+}
+
+.p-band .terminal .terminal-note {
+    margin: 0;
+    padding: 0 24px 20px;
+    color: var(--color-on-deep-muted);
+    font-size: 13px;
+}
+
+@media (min-width: 860px) {
+    .try-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: clamp(40px, 6vw, 88px);
+    }
+}

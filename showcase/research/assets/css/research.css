@@ -1,56 +1,84 @@
-/* Research figures stay uncropped; full-size versions are one click away. */
-.research-figure img {
+/* Research page extras. Figures stay uncropped on white cards; full-size versions open
+   in a new tab. Layout and theme (plum hero) come from showcase-project.css. */
+
+.figure-card {
+    position: relative;
     display: block;
+    padding: clamp(8px, 1.2vw, 14px);
+    border: 1px solid var(--color-border);
+    border-radius: 14px;
+    background: var(--color-frame);
+    box-shadow: var(--shadow-lift);
+    cursor: zoom-in;
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s;
+}
+
+.figure-card img {
     width: 100%;
     height: auto;
-    background: var(--color-white);
 }
 
-.research-page .figure-link {
+.figure-card::after {
+    content: "⤢";
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    color: var(--color-on-deep);
+    background: var(--page-hue);
+    font-size: 16px;
+    opacity: 0;
+    transform: scale(0.8);
+    transition: opacity 0.25s, transform 0.25s var(--ease-out);
+}
+
+.figure-card:hover {
+    transform: translateY(-4px);
+}
+
+.figure-card:hover::after,
+.figure-card:focus-visible::after {
+    opacity: 1;
+    transform: none;
+}
+
+.p-hero .figure-card {
+    border-color: transparent;
+    box-shadow: 0 40px 80px -30px oklch(0 0 0 / 0.7);
+    transform: rotate(1.2deg);
+}
+
+.p-hero .figure-card:hover {
+    transform: rotate(0deg) translateY(-4px);
+}
+
+/* Findings & caveats */
+
+.demo-copy > .finding {
+    padding: 16px 18px;
+    border-radius: var(--radius-sm);
+    color: var(--color-on-deep);
+    background: var(--page-hue);
+    box-shadow: var(--shadow);
+}
+
+.finding strong {
     display: block;
-    border: 1px solid var(--color-border);
-    padding: 8px;
-    background: var(--color-white);
-    box-shadow: 0 8px 24px oklch(0.276 0.023 249 / 0.05);
-    cursor: zoom-in;
-}
-
-.research-page .figure-link:hover {
-    border-color: var(--color-accent);
-}
-
-.research-glossary dl {
-    margin: 12px 0 0;
-}
-
-.research-glossary dt {
-    margin-top: 8px;
-    color: var(--color-text);
-    font-weight: 500;
-}
-
-.research-glossary dd {
-    margin: 0;
-}
-
-.research-project .section-heading {
-    max-width: 55rem;
-}
-
-.research-page .research-finding {
-    margin-top: 20px;
-    border-left: 2px solid var(--color-accent);
-    padding-left: 16px;
-}
-
-.research-finding strong {
-    display: block;
-    margin-bottom: 4px;
-    color: var(--color-accent);
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: 0.12em;
+    margin-bottom: 6px;
+    color: var(--page-accent);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
+}
+
+.demo-copy > .caveat {
+    font-size: 14px;
+    font-style: italic;
 }
 
 .model-figure {
@@ -59,24 +87,100 @@
     justify-self: center;
 }
 
-.project-reference {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: baseline;
-    justify-content: space-between;
-    gap: 8px 24px;
-    margin-top: 32px;
-    color: var(--color-muted);
-    font-size: 13px;
+/* Paper cards */
+
+.paper-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px 32px;
+    align-items: center;
+    margin-top: clamp(48px, 7vw, 88px);
+    padding: clamp(22px, 3vw, 32px);
+    border: 1px solid var(--color-border);
+    border-left: 6px solid var(--page-hue);
+    border-radius: var(--radius);
+    background: var(--color-surface);
+    box-shadow: var(--shadow);
+    transition: transform 0.4s var(--ease-out), box-shadow 0.4s, border-color 0.3s;
 }
 
-.project-reference .text-link {
-    flex: none;
-    color: var(--color-text);
+.paper-card:hover {
+    border-left-color: var(--color-accent);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lift);
 }
 
-@media (max-width: 700px) {
-    .research-page .figure-link {
-        padding: 4px;
+.paper-tag {
+    color: var(--color-accent-ink);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.paper-title {
+    font: 500 clamp(22px, 2.4vw, 30px)/1.2 var(--font-display);
+    text-wrap: balance;
+}
+
+.paper-cta {
+    color: var(--color-accent-ink);
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+/* Glossary inside the dark hero */
+
+.glossary {
+    margin-top: 26px;
+    max-width: 46ch;
+}
+
+.glossary dl {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 16px 18px;
+    border: 1px solid oklch(1 0 0 / 0.14);
+    border-radius: var(--radius-sm);
+    background: oklch(1 0 0 / 0.05);
+}
+
+.glossary dt {
+    color: var(--page-accent);
+    font-weight: 650;
+}
+
+.glossary dd {
+    margin: 2px 0 0;
+    color: var(--color-on-deep-muted);
+    font-size: 14.5px;
+}
+
+/* Interactive band */
+
+.band-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: end;
+    gap: 28px 48px;
+}
+
+@media (min-width: 860px) {
+    .paper-card {
+        grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    .paper-tag {
+        grid-column: 1 / -1;
+    }
+
+    .band-grid {
+        grid-template-columns: minmax(0, 1.2fr) auto;
+    }
+
+    .band-grid .p-actions {
+        flex-direction: column;
+        align-items: stretch;
     }
 }

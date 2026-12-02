@@ -1,37 +1,410 @@
+/* Shared showcase design system: tokens, base reset, header, buttons, footer, motion.
+   Loaded by the overview (index.html) and every project page. Page layouts live in
+   showcase-index.css (overview) and showcase-project.css (project pages).
+   Palette: warm cream + terracotta, with deep teal and diffraction-spot gold as
+   the second hue. Project pages tint their hero with --page-hue (see showcase-project.css). */
 :root {
-    --color-bg: #faf9f6;
-    --color-text: #252525;
-    --color-accent: #752d40;
+    --color-bg: oklch(0.974 0.012 82);
+    --color-bg-tint: oklch(0.948 0.018 80);
+    --color-surface: oklch(0.993 0.005 85);
+    --color-frame: oklch(1 0 0);
+    --color-text: oklch(0.255 0.025 249);
+    --color-muted: oklch(0.47 0.022 70);
+    --color-border: oklch(0.900 0.020 82);
+    --color-accent: oklch(0.560 0.140 42);
+    --color-accent-ink: oklch(0.500 0.140 40);
+    --color-accent-deep: oklch(0.460 0.125 38);
+    --color-deep: oklch(0.285 0.045 192);
+    --color-deep-2: oklch(0.345 0.050 192);
+    --color-gold: oklch(0.865 0.100 85);
+    --color-on-deep: oklch(0.965 0.015 85);
+    --color-on-deep-muted: oklch(0.815 0.030 175);
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+    --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+    --radius: 18px;
+    --radius-sm: 10px;
+    --shadow: 0 1px 2px oklch(0.25 0.03 250 / 0.06), 0 14px 32px -14px oklch(0.25 0.03 250 / 0.20);
+    --shadow-lift: 0 2px 4px oklch(0.25 0.03 250 / 0.06), 0 28px 48px -18px oklch(0.25 0.03 250 / 0.30);
+    --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+    --header-height: 64px;
+
+    scroll-padding-top: calc(var(--header-height) + 8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    :root {
+        scroll-behavior: smooth;
+    }
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
 }
 
 body {
+    margin: 0;
+    color: var(--color-text);
+    background: var(--color-bg);
+    font: 400 16px/1.6 var(--font-body);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Fallback for the bare placeholder page (art/index.html), which has no layout class. */
+body:not([class]) {
     max-width: 52rem;
     margin: 0 auto;
     padding: 1.5rem;
-    color: var(--color-text);
-    background: var(--color-bg);
-    font: 1rem/1.6 system-ui, sans-serif;
 }
 
-main {
-    margin-top: 2rem;
+/* :where() keeps the reset at element specificity so component classes always win. */
+:where(.showcase-page, .project-page) :is(h1, h2, h3, h4, p, figure, ul, ol, dl, dd, blockquote) {
+    margin: 0;
 }
 
-h1 {
+:where(.showcase-page, .project-page) :is(ul, ol) {
+    padding: 0;
+    list-style: none;
+}
+
+:where(.showcase-page, .project-page) a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+}
+
+main:focus {
+    outline: none;
+}
+
+:where(.showcase-page, .project-page) :is(img, video) {
+    display: block;
+    max-width: 100%;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+}
+
+.skip-link {
+    position: fixed;
+    z-index: 20;
+    top: 8px;
+    left: 16px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    color: var(--color-on-deep);
+    background: var(--color-deep);
+    transform: translateY(-200%);
+}
+
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+.wrap {
+    width: 100%;
+    max-width: 1200px;
+    margin-inline: auto;
+    padding-inline: clamp(18px, 4vw, 40px);
+}
+
+/* ---------- Type helpers ---------- */
+
+.kicker {
+    color: var(--color-accent-ink);
+    font-size: 12px;
+    font-weight: 650;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.section-index {
+    display: inline-block;
+    justify-self: start;
+    width: fit-content;
+    padding: 5px 11px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    color: var(--color-accent-ink);
+    font: 500 12px/1 var(--font-mono);
+    letter-spacing: 0.06em;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags li {
+    padding: 4px 11px;
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-surface);
+    font-size: 12.5px;
+    font-weight: 550;
+}
+
+/* ---------- Buttons & links ---------- */
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 0 22px;
+    border: 1px solid transparent;
+    border-radius: 999px;
+    font-size: 15px;
+    font-weight: 600;
     line-height: 1.2;
-    overflow-wrap: anywhere;
+    white-space: nowrap;
+    transition: background-color 0.2s, color 0.2s, border-color 0.2s, transform 0.2s var(--ease-out);
 }
 
-a {
-    color: var(--color-accent);
-    text-underline-offset: 0.2em;
+.btn:hover {
+    transform: translateY(-1px);
 }
 
-a:focus-visible {
-    outline: 2px solid currentColor;
-    outline-offset: 4px;
+.btn-small {
+    min-height: 38px;
+    padding: 0 16px;
+    border-color: var(--color-text);
+    font-size: 14px;
 }
 
-li {
-    margin-block: 0.5rem;
+.btn-small:hover {
+    color: var(--color-on-deep);
+    background: var(--color-text);
+}
+
+.btn-primary {
+    color: var(--color-on-deep);
+    background: var(--color-deep);
+}
+
+.btn-primary:hover {
+    background: var(--color-accent-deep);
+}
+
+.btn-ghost {
+    border-color: color-mix(in oklch, var(--color-text) 35%, transparent);
+}
+
+.btn-ghost:hover {
+    border-color: var(--color-text);
+    background: var(--color-surface);
+}
+
+.btn-gold {
+    color: var(--color-deep);
+    background: var(--color-gold);
+}
+
+.btn-gold:hover {
+    background: var(--color-on-deep);
+}
+
+.btn-light {
+    color: var(--color-accent-deep);
+    background: var(--color-on-deep);
+}
+
+.btn-light:hover {
+    background: var(--color-gold);
+}
+
+.btn-outline-light {
+    border-color: color-mix(in oklch, var(--color-on-deep) 60%, transparent);
+    color: var(--color-on-deep);
+}
+
+.btn-outline-light:hover {
+    border-color: var(--color-on-deep);
+    background: color-mix(in oklch, var(--color-on-deep) 12%, transparent);
+}
+
+.text-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--color-accent-ink);
+    font-weight: 650;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.text-link span {
+    transition: transform 0.2s var(--ease-out);
+}
+
+.text-link:hover span {
+    transform: translateX(3px);
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    position: sticky;
+    z-index: 10;
+    top: 0;
+    border-bottom: 1px solid transparent;
+    background: color-mix(in oklch, var(--color-bg) 82%, transparent);
+    -webkit-backdrop-filter: saturate(1.4) blur(12px);
+    backdrop-filter: saturate(1.4) blur(12px);
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+.site-header.is-scrolled {
+    border-bottom-color: var(--color-border);
+    box-shadow: 0 6px 20px -16px oklch(0.25 0.03 250 / 0.4);
+}
+
+.site-header-inner {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    height: var(--header-height);
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-right: auto;
+    font: 600 18px/1 var(--font-display);
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    color: var(--color-gold);
+    background: var(--color-deep);
+    font: italic 600 14px/1 var(--font-display);
+    letter-spacing: 0.02em;
+}
+
+.site-nav {
+    display: none;
+    gap: 28px;
+    font-size: 14.5px;
+}
+
+.site-nav a {
+    position: relative;
+    padding-block: 6px;
+    color: var(--color-muted);
+    transition: color 0.2s;
+}
+
+.site-nav a::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-accent);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.25s var(--ease-out);
+}
+
+.site-nav a:hover {
+    color: var(--color-text);
+}
+
+.site-nav a:hover::after {
+    transform: scaleX(1);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    padding-block: 22px;
+    color: var(--color-on-deep-muted);
+    background: var(--color-deep);
+    font-size: 13.5px;
+}
+
+.site-footer .wrap {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 24px;
+}
+
+.site-footer a:hover {
+    color: var(--color-gold);
+}
+
+/* ---------- Motion ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+    /* Scroll reveals only apply once assets/js/site.js is running. */
+    .reveals-on .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+
+    .reveals-on .reveal.is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: none; }
+}
+
+@media (min-width: 860px) {
+    .site-nav {
+        display: flex;
+    }
+}
+
+@media (max-width: 420px) {
+    .site-header .brand-name {
+        font-size: 16px;
+    }
+}
+
+@media print {
+    .site-header {
+        display: none;
+    }
+
+    .reveals-on .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
